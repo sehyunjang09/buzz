@@ -2,7 +2,7 @@
 
 A small, free Mac app that turns your desktop into a lyric video for whatever's playing in Spotify.
 
-**[Download Buzz 0.1 for Mac](https://github.com/sehyunjang09/buzz/releases/download/v0.1/Buzz-0.1.dmg)** (19 MB, macOS 14 or later, Apple silicon, needs the Spotify desktop app). Signed and notarized by Apple.
+**[Download Buzz 0.1.1 for Mac](https://github.com/sehyunjang09/buzz/releases/download/v0.1.1/Buzz-0.1.1.dmg)** (19 MB, macOS 14 or later, Apple silicon and Intel, needs the Spotify desktop app). Signed and notarized by Apple.
 
 Website: https://sehyunjang09.github.io/buzz/
 
