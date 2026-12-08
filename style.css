@@ -5,8 +5,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Caveat Brush";
-  src: url(fonts/CaveatBrush-Regular.woff2) format("woff2");
+  font-family: "Gochi Hand";
+  src: url(fonts/GochiHand-Regular.woff2) format("woff2");
   font-display: swap;
 }
 
@@ -22,8 +22,8 @@
   --tape: oklch(91% 0.05 85 / 0.82);
   --shadow: oklch(24% 0.035 295);
   --serif: "New York", "Iowan Old Style", "Palatino", Georgia, serif;
-  --marker: "Permanent Marker", "Marker Felt", var(--serif);
-  --hand: "Caveat Brush", "Bradley Hand", "Marker Felt", var(--serif);
+  --marker: "Permanent Marker", var(--serif);
+  --hand: "Gochi Hand", var(--serif);
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
@@ -117,7 +117,7 @@ h1 {
 .tape.l { top: -0.85rem; left: 7%; transform: rotate(-4deg); }
 .tape.r { top: -0.7rem; right: 9%; transform: rotate(3deg); }
 .shot figcaption, .strip figcaption {
-  font: 1.45rem/1.2 var(--hand);
+  font: 1.55rem/1.2 var(--hand);
   color: var(--ink-soft);
   margin: 1.1rem 0 0 clamp(0.25rem, 4vw, 2.5rem);
   transform: rotate(-1deg);
