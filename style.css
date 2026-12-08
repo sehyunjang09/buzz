@@ -1,0 +1,194 @@
+/* Buzz — download page. Plain CSS, no build step. */
+@font-face {
+  font-family: "Permanent Marker";
+  src: url(fonts/PermanentMarker-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat Brush";
+  src: url(fonts/CaveatBrush-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  /* Paper and plum ink, taken from the dusk photos Buzz ships with. */
+  --paper: oklch(97.2% 0.012 75);
+  --paper-2: oklch(93.5% 0.018 70);
+  --ink: oklch(24% 0.035 295);
+  --ink-soft: oklch(42% 0.035 295);
+  --rule: oklch(86% 0.02 70);
+  --accent: oklch(62% 0.15 28);       /* the pink-orange edge of a sunset */
+  --tape: oklch(91% 0.05 85 / 0.82);
+  --shadow: oklch(24% 0.035 295);
+  --serif: "New York", "Iowan Old Style", "Palatino", Georgia, serif;
+  --marker: "Permanent Marker", "Marker Felt", var(--serif);
+  --hand: "Caveat Brush", "Bradley Hand", "Marker Felt", var(--serif);
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(19% 0.03 290);
+    --paper-2: oklch(23.5% 0.035 290);
+    --ink: oklch(93% 0.015 75);
+    --ink-soft: oklch(76% 0.025 75);
+    --rule: oklch(32% 0.035 290);
+    --accent: oklch(74% 0.13 35);
+    --tape: oklch(82% 0.045 85 / 0.55);
+    --shadow: oklch(8% 0.02 290);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem)/1.6 var(--serif);
+  font-feature-settings: "onum" 1;
+}
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; text-underline-offset: 0.18em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+
+/* ── Top line ─────────────────────────────────────── */
+.top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+.wordmark { font: 1.6rem/1 var(--marker); text-decoration: none; letter-spacing: 0.01em; }
+.top small { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* ── Intro ────────────────────────────────────────── */
+h1 {
+  font: clamp(2.15rem, 1.3rem + 4.6vw, 4.6rem)/1.02 var(--marker);
+  margin: clamp(1.5rem, 5vw, 3.5rem) 0 1.25rem;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.lede { font-size: 1.18em; margin: 0 0 0.75rem; max-width: 34em; text-wrap: pretty; }
+.lede + p { margin-top: 0; color: var(--ink-soft); }
+
+/* ── Download ─────────────────────────────────────── */
+.get {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem;
+  margin: 2rem 0 0;
+}
+.button {
+  display: inline-block;
+  font: 1.35rem/1 var(--marker);
+  color: var(--paper); background: var(--ink);
+  padding: 1rem 1.4rem 0.95rem;
+  text-decoration: none;
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--accent);
+  transition: transform 160ms cubic-bezier(.22,1,.36,1), box-shadow 160ms cubic-bezier(.22,1,.36,1);
+}
+.button:hover { color: var(--paper); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent); }
+.button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--accent); }
+.meta { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+.meta strong { color: var(--ink); font-weight: 600; }
+.on-phone { display: none; margin: 0.9rem 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; } }
+
+/* ── The real screenshot, taped to the page ───────── */
+.shot {
+  width: min(100% - 1.5rem, 68rem);
+  margin: clamp(3rem, 8vw, 5.5rem) auto 0;
+  position: relative;
+}
+.shot img {
+  display: block; width: 100%; height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px oklch(0% 0 0 / .18), 0 18px 40px -18px oklch(0% 0 0 / .45);
+  transform: rotate(-0.5deg);
+  background: oklch(30% 0.05 290);
+  aspect-ratio: 16 / 10;
+}
+.tape {
+  position: absolute; z-index: 1; width: clamp(5rem, 12vw, 8.5rem); height: 1.9rem;
+  background: var(--tape);
+  box-shadow: 0 1px 1px oklch(0% 0 0 / .08);
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+}
+.tape.l { top: -0.85rem; left: 7%; transform: rotate(-4deg); }
+.tape.r { top: -0.7rem; right: 9%; transform: rotate(3deg); }
+.shot figcaption, .strip figcaption {
+  font: 1.45rem/1.2 var(--hand);
+  color: var(--ink-soft);
+  margin: 1.1rem 0 0 clamp(0.25rem, 4vw, 2.5rem);
+  transform: rotate(-1deg);
+}
+
+/* Three songs, three looks */
+.strip { width: min(100% - 1.5rem, 68rem); margin: clamp(3rem, 7vw, 4.5rem) auto 0; }
+.strip ul {
+  list-style: none; margin: 0; padding: 0.5rem 0.25rem 1rem;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+.strip li:nth-child(1) img { transform: rotate(0.8deg); }
+.strip li:nth-child(2) img { transform: rotate(-0.6deg) translateY(0.6rem); }
+.strip li:nth-child(3) img { transform: rotate(0.4deg); }
+.strip img {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 4px;
+  box-shadow: 0 1px 2px oklch(0% 0 0 / .15), 0 12px 26px -14px oklch(0% 0 0 / .45);
+  background: oklch(30% 0.05 290);
+}
+.strip figcaption { text-align: right; margin-right: clamp(0.25rem, 4vw, 2.5rem); }
+@media (max-width: 640px) {
+  .strip ul {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 0.5rem;
+  }
+  .strip li { scroll-snap-align: center; }
+}
+
+/* ── Notes ────────────────────────────────────────── */
+.notes { margin-top: clamp(3.5rem, 9vw, 6rem); }
+.notes section { padding-block: 1.6rem; border-top: 1px solid var(--rule); }
+.notes section:first-child { border-top: 0; padding-top: 0; }
+h2 {
+  font: clamp(1.45rem, 1.2rem + 1vw, 1.85rem)/1.15 var(--marker);
+  margin: 0 0 0.55rem;
+}
+.notes p { margin: 0 0 0.7rem; text-wrap: pretty; }
+.notes p:last-child { margin-bottom: 0; }
+.path { font-style: italic; }
+code, .sum {
+  font: 0.82rem/1.5 var(--mono);
+  background: var(--paper-2);
+  padding: 0.1em 0.35em; border-radius: 3px;
+}
+.sum { display: block; padding: 0.7rem 0.85rem; overflow-wrap: anywhere; margin: 0.6rem 0; }
+
+/* ── Footer ───────────────────────────────────────── */
+footer {
+  margin-top: clamp(3.5rem, 9vw, 6rem);
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft);
+}
+footer p { margin: 0 0 0.5rem; }
+footer .made { font: 1.35rem/1.2 var(--hand); color: var(--ink); margin-bottom: 0.9rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1rem; }
+
+/* ── Text pages (privacy, terms, credits) ─────────── */
+.doc h1 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.2rem); margin-bottom: 0.4rem; }
+.doc .updated { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 2rem; }
+.doc h2 { font-size: 1.35rem; margin-top: 2rem; }
+.doc p, .doc li { text-wrap: pretty; }
+.doc ol { padding-left: 1.3rem; }
+.doc li { margin-bottom: 0.7rem; }
+.doc li strong { font-weight: 600; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0 1.5rem; }
+.doc th, .doc td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.doc th { font-weight: 600; }
+.doc td a { overflow-wrap: anywhere; }
+.back { display: inline-block; margin-top: 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

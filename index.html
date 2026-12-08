@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzz: your Mac's desktop, singing along</title>
+<meta name="description" content="Buzz is a small, free Mac app that turns your desktop into a lyric video for whatever's playing in Spotify.">
+<meta property="og:title" content="Buzz">
+<meta property="og:description" content="A free Mac app that turns your desktop into a lyric video for whatever's playing in Spotify.">
+<meta property="og:image" content="https://sehyunjang09.github.io/buzz/img/hero-1200.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c2240'/%3E%3Cpath d='M12 22.5a3.5 3.5 0 1 1-2-3.2V8l12-2.5v13a3.5 3.5 0 1 1-2-3.2V9.4l-8 1.7z' fill='%23f6efe4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PermanentMarker-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="wordmark" href="./">Buzz</a>
+  <small>v0.1 · free</small>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>My desktop sings along now.</h1>
+    <p class="lede">Buzz is a little Mac app I made. When a song plays in Spotify, your wallpaper turns into a lyric video: one line at a time, in sync with the song, over a photo, in hand-lettered type. Every song gets a new photo and a new font.</p>
+    <p>It's free, and it doesn't collect anything.</p>
+
+    <div class="get">
+      <a class="button" href="https://github.com/sehyunjang09/buzz/releases/download/v0.1/Buzz-0.1.dmg">Download for Mac</a>
+      <p class="meta"><strong>Buzz 0.1</strong> · 19 MB<br>macOS 14 or later, Apple silicon<br>Needs the Spotify desktop app</p>
+    </div>
+    <p class="on-phone">Buzz runs on a Mac, so open this page there to install it.</p>
+  </div>
+
+  <figure class="shot">
+    <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+    <img src="img/hero-1200.jpg" srcset="img/hero-1200.jpg 1200w, img/hero-2000.jpg 2000w" sizes="(min-width: 1100px) 68rem, 100vw"
+         width="1200" height="750" alt="A Mac desktop showing Buzz: a dusk sky over dark mountains, with the line “We left the radio on all night” in big white marker lettering and a small song credit at the bottom.">
+    <figcaption>This is the real thing. (The song is made up.)</figcaption>
+  </figure>
+
+  <figure class="strip">
+    <ul>
+      <li><img src="img/a-900.jpg" width="900" height="563" loading="lazy" alt="Buzz over misty blue mountains, the line in tall comic-book capitals."></li>
+      <li><img src="img/b-900.jpg" width="900" height="563" loading="lazy" alt="Buzz over a pink sky with a plane crossing a dark cloud, the line in brush lettering."></li>
+      <li><img src="img/c-900.jpg" width="900" height="563" loading="lazy" alt="Buzz over a sunset at sea, the line in round, bubbly letters."></li>
+    </ul>
+    <figcaption>Three songs, three looks.</figcaption>
+  </figure>
+
+  <div class="wrap notes">
+    <section>
+      <h2>Installing it</h2>
+      <p>Open <code>Buzz-0.1.dmg</code> and drag Buzz into Applications, then open it from there. A small music-note icon appears in your menu bar. That's Buzz. Now play something in Spotify.</p>
+    </section>
+
+    <section>
+      <h2>The one thing it asks</h2>
+      <p>The first time, macOS asks whether Buzz may control Spotify. Say OK. That's how Buzz knows which song is playing and how far in it is, so each line shows up on time. It only reads; it never plays, pauses or skips anything.</p>
+      <p>Changed your mind? Turn it off in <span class="path">System Settings → Privacy &amp; Security → Automation</span>.</p>
+    </section>
+
+    <section>
+      <h2>Quitting</h2>
+      <p>Click the note icon in the menu bar, then <em>Quit Buzz</em>. Your normal wallpaper comes right back.</p>
+    </section>
+
+    <section>
+      <h2>Where the lyrics come from</h2>
+      <p><a href="https://lrclib.net">LRCLIB</a>, a free, open collection of time-synced lyrics that people add themselves. Buzz sends it the song's title, artist, album and length, and nothing else. If a song isn't there yet, Buzz shows its name instead. Korean lyrics get their own handwritten font, too.</p>
+    </section>
+
+    <section>
+      <h2>Checking the download</h2>
+      <p>Buzz is signed and notarized by Apple, so it opens without any warnings. If you want to be sure the file is the one I uploaded, its SHA-256 is:</p>
+      <code class="sum">3736f83b5064230664711864f3ce819683ec445ea621370bbbf71447d9711c75</code>
+      <p>In Terminal: <code>shasum -a 256 ~/Downloads/Buzz-0.1.dmg</code></p>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p class="made">Made by Sehyun.</p>
+  <p>Photos from <a href="https://unsplash.com">Unsplash</a>, used under the Unsplash License. Fonts under the SIL Open Font License and Apache License 2.0. Lyrics from <a href="https://lrclib.net">LRCLIB</a>.</p>
+  <p>Not affiliated with, endorsed by or sponsored by Spotify.</p>
+  <nav>
+    <a href="credits.html">Credits</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="https://github.com/sehyunjang09/buzz/releases">All releases</a>
+  </nav>
+</footer>
+
+</body>
+</html>
